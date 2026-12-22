@@ -1,0 +1,285 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portafolio de avatares VRChat</title>
+<link href="https://fonts.googleapis.com/css2?family=Audiowide&family=Dancing+Script:wght@700&family=Space+Grotesk:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ===== Colores y base ===== */
+:root{--r:#ff1f3d;--k:#08030a}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth}
+html{background:var(--k)}
+body{background:transparent;color:#fff;font:17px/1.6 'Space Grotesk',sans-serif;overflow-x:hidden}
+#sky,#neb{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
+#neb{inset:-15%;width:130%;height:130%;z-index:-2;background:radial-gradient(circle at 20% 30%,color-mix(in srgb,var(--r) 30%,transparent),transparent 40%),radial-gradient(circle at 80% 70%,#5a103066,transparent 45%);background-size:cover}
+h1,h2,h3,.logo{font-family:Audiowide,sans-serif;line-height:1.15}
+h1,h2{background:linear-gradient(90deg,#fff,var(--r),#fff);background-size:200%;-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 0 14px var(--r));animation:shine 5s linear infinite}
+h1{font-size:clamp(2.2rem,8vw,5rem)}h2{font-size:clamp(1.6rem,5vw,2.6rem);margin-bottom:28px}
+@keyframes shine{to{background-position:200%}}
+@keyframes float{50%{transform:translateY(-12px)}}
+nav{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:center;padding:14px 5%}
+nav a{color:#fff;text-decoration:none;margin-right:14px}
+.logo{font-size:1.4rem;text-shadow:0 0 12px var(--r)}.logo img{height:48px}
+section,footer{max-width:1100px;margin:auto;padding:70px 20px;text-align:center}
+#hero{min-height:85vh;display:grid;place-content:center;justify-items:center;gap:18px}
+.btn{border:2px solid var(--r);background:#000a;color:#fff;border-radius:40px;padding:10px 22px;margin:5px;font:700 1rem 'Space Grotesk',sans-serif;cursor:pointer;text-decoration:none;display:inline-block;transition:.25s}
+.btn:hover,.btn.on{background:var(--r);box-shadow:0 0 26px var(--r);transform:translateY(-3px) scale(1.05)}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.card{position:relative;background:radial-gradient(circle at 85% 8%,#fff 1px,transparent 2px),radial-gradient(circle at 70% 16%,#fff 1px,transparent 2px),#140a12e6;border:3px solid #fff2;border-radius:20px;padding:18px;transition:.3s;box-shadow:6px 6px 0 #000}
+.card:hover{transform:translateY(-8px) rotate(-1deg);border-color:var(--r);box-shadow:0 0 30px var(--r)}
+.card img{width:100%;aspect-ratio:3/4;object-fit:cover;border-radius:12px;cursor:pointer;transition:.4s}.card img:hover{filter:brightness(1.2)}
+.hot{border-color:var(--r)}
+.ico{font-size:2.6rem;animation:float 3s ease-in-out infinite}
+.num{font:3rem Audiowide,sans-serif;color:var(--r)}
+.sep{display:block;width:100%;height:70px}.sep polyline{fill:none;stroke:var(--r);stroke-width:2;stroke-dasharray:1400;stroke-dashoffset:1400;transition:2.5s}.sep.in polyline{stroke-dashoffset:0}.sep circle{fill:#fff}
+details{background:#140a12;border:1px solid #fff3;border-radius:12px;padding:14px;margin:10px 0;text-align:left}summary{cursor:pointer;font-weight:700}details[open] p{animation:fade .5s}
+@keyframes fade{from{opacity:0;transform:translateY(-8px)}}
+#box{position:fixed;inset:0;background:#000e;display:none;place-items:center;z-index:8}#box img{max-width:90vw;max-height:88vh}
+#gear{position:fixed;right:16px;bottom:16px;z-index:7;font-size:1.5rem}
+#panel{position:fixed;top:0;right:0;bottom:0;width:min(360px,100%);overflow:auto;background:#110810;border-left:3px solid var(--r);padding:18px;transform:translateX(110%);transition:.35s;z-index:6;text-align:left;padding-bottom:90px}#panel.on{transform:none}
+label{display:block;margin-top:10px;font-size:.85rem}
+input,select,textarea{width:100%;background:#000;color:#fff;border:1px solid var(--r);border-radius:8px;padding:6px}
+#cur{position:fixed;width:28px;height:28px;margin:-14px;border:2px solid var(--r);border-radius:50%;pointer-events:none;z-index:9;box-shadow:0 0 12px var(--r);display:none}
+@media(hover:hover){#cur{display:block}}
+/* Cursiva y carrusel de redes */
+.cursiva,#type{font-family:'Dancing Script',cursive!important;font-size:clamp(1.6rem,4vw,2.4rem)}
+.story{white-space:pre-line;max-width:65ch;margin:24px auto}
+.car{overflow:hidden;padding:12px 0}.track{display:flex;width:max-content;animation:run 30s linear infinite}.car:hover .track,.car:focus-within .track{animation-play-state:paused}
+@keyframes run{to{transform:translateX(-50%)}}
+.soc{width:230px;margin-right:20px;flex:none;border:3px solid var(--r);border-radius:20px;overflow:hidden;background:#190710;color:#fff;text-decoration:none;transition:.3s}
+.soc:hover{box-shadow:0 0 28px var(--r);transform:translateY(-6px)}
+.soc>img{width:100%;height:220px;object-fit:cover;display:block}
+.badge{display:inline-grid;place-items:center;width:44px;height:44px;margin:10px;border-radius:50%;background:var(--r);vertical-align:middle;object-fit:cover;font-weight:700}
+@media(prefers-reduced-motion:reduce){.car{overflow-x:auto}}
+/* Redes sin barra: rueda o arrastre */
+.car{display:flex;gap:24px;overflow-x:auto;padding:48px;scrollbar-width:none;cursor:grab;user-select:none}
+.car::-webkit-scrollbar{display:none}.car .soc{width:300px;margin:0}.car.drag{cursor:grabbing}
+/* Enfoque suave */
+#veil{position:fixed;inset:0;z-index:3;pointer-events:none;background:#0003;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);opacity:0;visibility:hidden;transition:all .35s ease}
+body:has(.foco:hover) #veil,body:has(.foco:focus-within) #veil{opacity:1;visibility:visible}
+/* Aparecer y desaparecer (usa translate para no chocar con el hover) */
+.fx.fx{opacity:0;translate:0 20px;transition:opacity .6s ease,translate .6s ease,transform .35s ease,box-shadow .35s ease,border-color .35s ease,background-color .35s ease,z-index 0s .35s}
+.fx.fx.in{opacity:1;translate:none}
+.foco{position:relative;z-index:1}
+.foco.foco:hover,.foco.foco:focus-within{z-index:4;transform:scale(1.04);box-shadow:0 8px 24px #0009,0 0 18px color-mix(in srgb,var(--r) 45%,transparent);transition-delay:0s}
+/* Invocación: solo imágenes de la sección de avatares */
+#avatares .card.in img{animation:invocar 1s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes invocar{0%{opacity:0;translate:0 -80px;scale:.85;box-shadow:0 0 0 transparent}45%{opacity:1;box-shadow:0 0 45px 10px var(--r)}100%{opacity:1;translate:0 0;scale:1;box-shadow:0 0 0 transparent}}
+nav{animation:fade 1s ease}
+footer{padding-bottom:150px}
+/* Acceso privado */
+[hidden]{display:none!important}
+#lock{position:fixed;left:16px;bottom:16px;z-index:7}
+#login{position:fixed;inset:0;z-index:10;display:grid;place-items:center;padding:16px;background:#0008;backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);opacity:0;visibility:hidden;transition:all .35s ease}
+#login.on{opacity:1;visibility:visible}
+#login form{width:min(360px,100%);max-height:100%;overflow:auto;padding:26px;border:3px solid transparent;border-radius:20px;background:linear-gradient(#110810,#110810) padding-box,linear-gradient(90deg,var(--r),#000,var(--r),#000,var(--r)) border-box;background-size:100% 100%,200% 100%;animation:borde 3s linear infinite;transform:scale(.92);transition:transform .35s ease}
+#login.on form{transform:none}
+@keyframes borde{to{background-position:0 0,200% 0}}
+#err{color:#ff8a98;min-height:1.6em;margin-top:8px}
+#cur{z-index:11}
+</style>
+</head>
+<body>
+<div id="neb"></div><canvas id="sky"></canvas><div id="cur"></div><div id="veil"></div>
+<nav><div class="logo" id="logo"></div><div><a href="#avatares" data-f="">Avatares</a><a href="#avatares" data-f="com">Comisiones</a><a href="#avatares" data-f="pub">Públicos</a><a href="#precios">Precios</a></div></nav>
+<main id="main"></main>
+<div id="box"><img alt="Avatar ampliado"></div>
+<aside id="panel"></aside><button class="btn" id="gear" aria-label="Personalizar" hidden>⚙️</button>
+<button class="btn" id="lock">🔒 Iniciar sesión</button>
+<div id="login" role="dialog" aria-modal="true" aria-label="Iniciar sesión"><form>
+<h3>Iniciar sesión</h3>
+<label>Usuario<input id="usr" autocomplete="username" required></label>
+<label>Contraseña<input id="pwd" type="password" autocomplete="current-password" required></label>
+<p id="err" role="alert"></p>
+<button class="btn">Entrar</button><button class="btn" type="button" id="cancel">Cancelar</button>
+</form></div>
+<script type="application/json" id="saved">null</script>
+<script>
+const ORIGINAL="<!doctype html>"+document.documentElement.outerHTML; /* copia limpia para exportar */
+/* ===== 1. CONTENIDO: edita aquí o desde el engranaje ===== */
+const ph=n=>'data:image/svg+xml,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 300 400"><rect width="300" height="400" fill="#1b0711"/><path d="M40 90 110 50 180 110 260 70" stroke="#ff1f3d" fill="none" stroke-width="3"/><circle cx="150" cy="190" r="60" fill="#fff"/><path d="M95 160 90 90 140 135M205 160 210 90 160 135" fill="#fff"/><circle cx="128" cy="190" r="9" fill="#ff1f3d"/><circle cx="172" cy="190" r="9" fill="#ff1f3d"/><text x="150" y="330" fill="#fff" font-size="28" text-anchor="middle">${typeof n=="number"?"Avatar "+n:n}</text></svg>`);
+let D={
+ t:{titulo:"Tu avatar es tu constelación",sub:"Hecho a mano, hecho para ti. Cada detalle habla de ti.",cta:"Ver avatares",marca:"MiEstudio",
+ frases:"Tú eres único|Tu avatar habla de ti|Cada constelación es distinta, como tú",fin:"Brilla a tu manera. Tú eres único.",
+ basico:"A convenir",full:"A convenir",proyecto:"A convenir",
+ historia:"Escribe aquí tu historia: cómo nació tu avatar, qué significa para ti y por qué empezaste a crear.",
+ cursivas:"Tu avatar es tu constelación|Cada detalle habla de ti|Hecho a mano, hecho para ti"},
+yo:[ph("yo"),ph("yo 2")],
+redes:["Discord","Instagram","Twitter/X","TikTok"].map((n,i)=>({n,url:"",logo:"",img:ph(n)})),
+ av:["com","pub","com","pub","todos","com"].map((c,i)=>({n:"Avatar "+(i+1),c,img:ph(i+1)})),
+ logo:"texto",logoImg:"",bg:"constelacion",bgImg:"",r:"#ff1f3d",k:"#08030a"};
+const SAVED=JSON.parse(document.getElementById("saved").textContent); /* solo existe en la copia exportada */
+const mezclar=x=>{if(x)D={...D,...x,t:{...D.t,...x.t}}};
+if(SAVED)mezclar(SAVED);
+
+/* ===== 2. UTILIDADES ===== */
+const $=s=>document.querySelector(s),$$=s=>document.querySelectorAll(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const T=k=>esc(D.t[k]);
+/* Aparición repetible: se muestra al entrar y se oculta al llegar al borde.
+   Los dos márgenes distintos evitan el parpadeo. */
+function mostrar(el){if(el.classList.contains("in"))return;el.classList.add("in");
+ const c=el.querySelector("[data-n]");if(c){let v=0;clearInterval(c.id_);c.textContent=0;c.id_=setInterval(()=>{c.textContent=Math.min(++v,c.dataset.n);if(v>=c.dataset.n)clearInterval(c.id_)},90)}}
+const entra=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&mostrar(e.target)),{rootMargin:"-8% 0px"});
+const sale=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting||e.target.classList.remove("in")),{rootMargin:"-3% 0px"});
+function observar(){entra.disconnect();sale.disconnect();
+ $$("#main :is(h1,h2,h3,p,.btn,.card,.soc,details,.rv)").forEach(el=>{if(!el.matches(".sep"))el.classList.add("fx");entra.observe(el);sale.observe(el)})}
+const card=(a,hot)=>`<article class="card rv foco ${hot?"hot":""}"><img src="${esc(a.img)}" alt="${esc(a.n)}" tabindex="0"><h3>${esc(a.n)}</h3><p>${a.c=="com"?"★ Comisión":a.c=="pub"?"Público":"Portafolio"}</p></article>`;
+const sep=`<svg class="sep rv" viewBox="0 0 1000 70" preserveAspectRatio="none" aria-hidden="true"><polyline points="0,40 150,15 300,55 470,20 620,50 810,10 1000,40"/><circle cx="150" cy="15" r="4"/><circle cx="470" cy="20" r="4"/><circle cx="810" cy="10" r="4"/></svg>`;
+const box=(i,h,p,cl="")=>`<div class="card rv ${cl}"><div class="ico">${i}</div><h3>${h}</h3><p>${p}</p></div>`;
+let filtro="";
+const url=u=>/^https:\/\//.test(u);
+const soc=(x,dup)=>`<a class="soc foco" draggable="false" ${url(x.url)?`href="${esc(x.url)}" target="_blank" rel="noopener"`:""} ${dup?'aria-hidden="true" tabindex="-1"':""}><img src="${esc(x.img)}" alt="" draggable="false">${x.logo?`<img class="badge" src="${esc(x.logo)}" alt="">`:`<span class="badge">${esc(x.n.slice(0,2))}</span>`}<b>${esc(x.n)}</b></a>`;
+
+/* ===== 3. SECCIONES ===== */
+function render(){
+ document.documentElement.style.setProperty("--r",D.r);document.documentElement.style.setProperty("--k",D.k);
+ $("#neb").style.backgroundImage=D.bg=="imagen"&&D.bgImg?`linear-gradient(#0008,#0008),url("${D.bgImg}")`:"";
+ $("#logo").innerHTML=D.logo=="propio"&&D.logoImg?`<img src="${esc(D.logoImg)}" alt="Logo">`:D.logo=="icono"?"✦⋆✧ "+T("marca"):D.logo=="mono"?"◈ "+esc(D.t.marca.slice(0,2).toUpperCase()):T("marca");
+ const all=D.av.filter(a=>!filtro||a.c==filtro);
+ const sec=(id,h,body)=>`${sep}<section id="${id}"><h2>${h}</h2>${body}</section>`;
+ const grid=x=>`<div class="grid">${x}</div>`;
+ $("#main").innerHTML=`<section id="hero"><h1>${T("titulo")}</h1><p>${T("sub")}</p><a class="btn" href="#avatares">${T("cta")}</a></section>
+ ${sep}<section><h2 id="type" aria-live="off">&nbsp;</h2></section>`
+ +sec("sobre","Sobre mí",grid(D.yo.map(u=>`<div class="card rv foco"><img src="${esc(u)}" alt="Mi avatar" tabindex="0"></div>`).join(""))+`<p class="story rv">${T("historia")}</p>`+D.t.cursivas.split("|").map(f=>`<p class="cursiva rv">${esc(f)}</p>`).join("")+grid(box("🎨","Identidad","Tu avatar refleja quién eres.")+box("✋","Hecho a mano","Cuido textura por textura.")+box("💬","Cercanía","Lo creamos hablando contigo."))+grid(`<div class="rv"><div class="num" data-n="${D.av.length}">0</div>avatares</div><div class="rv"><div class="num" data-n="4">0</div>fases</div><div class="rv"><div class="num" data-n="3">0</div>planes</div>`))
+ +sec("redes","Mis redes",`<div class="car">${D.redes.map(x=>soc(x)).join("")}</div>`)
+ +sec("avatares","Avatares",[["","Todos"],["com","Comisiones"],["pub","Públicos"]].map(f=>`<button class="btn ${filtro==f[0]?"on":""}" data-f="${f[0]}">${f[1]}</button>`).join("")+grid(all.map(x=>card(x,x.c=="com")).join("")||"<p>Pronto habrá avatares aquí.</p>"))
+ +sec("proceso","Proceso",grid(box("🔎","1. Referencia","Me cuentas tu idea y envías imágenes.")+box("🧩","2. Base","Elegimos el modelo de partida.")+box("🛠️","3. Construcción","Texturas, physbones y expresiones.")+box("🚀","4. Entrega","Revisamos y lo subimos a VRChat.")))
+ +sec("precios","Precios",grid(box("✦","Básico",`${T("basico")}<br><br>Recolor y ajustes simples`)+box("✨","Full",`${T("full")}<br><br>Texturas, physbones y expresiones`,"hot")+box("🌌","Proyecto",`${T("proyecto")}<br><br>Avatar a medida con varias revisiones`)))
+ +sec("faq","Preguntas frecuentes",[["¿Qué necesito enviar?","Referencias, colores y lo que no puede faltar."],["¿Cuánto tarda?","Depende del plan. Acordamos la fecha antes de empezar."],["¿Puedo pedir cambios?","Sí, los revisamos durante la construcción."],["¿Funciona en Quest?","Consúltalo antes, porque requiere una versión optimizada."]].map(q=>`<details class="rv"><summary>${q[0]}</summary><p>${q[1]}</p></details>`).join(""))
+ +`${sep}<footer><h2>${T("fin")}</h2>${D.redes.filter(x=>url(x.url)).map(x=>`<a class="btn" href="${esc(x.url)}" target="_blank" rel="noopener">${esc(x.n)}</a>`).join("")}<p><a class="btn" href="#hero">Volver arriba</a></p></footer>`;
+ observar();
+}
+
+/* ===== 4. PANEL DE PERSONALIZACIÓN ===== */
+function save(){try{localStorage.setItem("portafolio",JSON.stringify(D))}catch(e){alert("No se pudo guardar: el navegador no tiene espacio o lo bloquea.")}}
+function update(){save();render()}
+function panel(){
+ const opt=(v,list)=>list.map(o=>`<option value="${o[0]}" ${v==o[0]?"selected":""}>${o[1]}</option>`).join("");
+ const file=k=>`<input type="file" accept="image/*" data-img="${k}">`;
+ const names={titulo:"Título",sub:"Subtítulo",cta:"Botón",marca:"Nombre del logo",frases:"Frases (separadas por |)",fin:"Mensaje final",basico:"Precio Básico",full:"Precio Full",proyecto:"Precio Proyecto",historia:"Mi historia",cursivas:"Frases en cursiva (separadas por |)"};
+ $("#panel").innerHTML=`<h3>Personalizar</h3>
+ <details open><summary>Textos</summary>${Object.keys(names).map(k=>`<label>${names[k]}<input data-t="${k}" value="${T(k)}"></label>`).join("")}</details>
+ <details><summary>Fondo, logo y colores</summary>
+ <label>Fondo<select data-d="bg">${opt(D.bg,[["constelacion","Estrellas y constelaciones"],["lluvia","Lluvia de estrellas"],["orbita","Galaxia giratoria"],["imagen","Mi imagen"]])}</select></label><label>Imagen de fondo${file("bgImg")}</label>
+ <label>Logo<select data-d="logo">${opt(D.logo,[["texto","Texto con brillo"],["icono","Constelación"],["mono","Monograma"],["propio","Mi logo"]])}</select></label><label>Subir logo${file("logoImg")}</label>
+ <label>Acento<input type="color" data-d="r" value="${D.r}"></label><label>Fondo oscuro<input type="color" data-d="k" value="${D.k}"></label></details>
+ <details><summary>Avatares</summary>${D.av.map((a,i)=>`<label>Nombre<input data-a="${i}" data-p="n" value="${esc(a.n)}"></label><label>Clasificación<select data-a="${i}" data-p="c">${opt(a.c,[["todos","Todos"],["com","Comisión"],["pub","Público"]])}</select></label><label>Imagen${file(i)}</label><button class="btn" data-del="${i}">Quitar</button><hr>`).join("")}<button class="btn" id="add">Agregar avatar</button></details>
+ <details><summary>Fotos de Sobre mí</summary>${D.yo.map((u,i)=>`<label>Foto ${i+1}${file("yo"+i)}</label>`).join("")}</details>
+ <details><summary>Redes sociales</summary>${D.redes.map((x,i)=>`<label>Nombre<input data-s="${i}" data-p="n" value="${esc(x.n)}"></label><label>Enlace (https://)<input data-s="${i}" data-p="url" value="${esc(x.url)}"></label><label>Logo${file("logo"+i)}</label><label>Foto${file("img"+i)}</label><hr>`).join("")}</details>
+ <button class="btn" id="exp">Exportar página final</button><button class="btn" id="json">Guardar copia (JSON)</button><label>Recuperar copia JSON<input type="file" accept=".json" id="imp"></label>
+ <details><summary>Conexión con GitHub</summary>${[["user","Usuario u organización"],["repo","Repositorio"],["branch","Rama"],["path","Archivo"]].map(f=>`<label>${f[1]}<input data-gh="${f[0]}" value="${esc(gh()[f[0]])}"></label>`).join("")}<label>Token (se guarda solo en este navegador)<input type="password" data-gh="token" autocomplete="off" placeholder="${leer("token")?"Token guardado":"github_pat_..."}"></label><button class="btn" id="forget">Olvidar token</button></details>
+ <button class="btn on" id="pub">💾 Guardar para todos</button><p id="estado" role="status"></p>
+ <button class="btn" id="reset">Restablecer todo</button>`;
+}
+/* Reduce las fotos para que quepan en localStorage */
+async function shrink(f){const b=await createImageBitmap(f),s=Math.min(1,800/Math.max(b.width,b.height)),c=document.createElement("canvas");c.width=b.width*s;c.height=b.height*s;c.getContext("2d").drawImage(b,0,0,c.width,c.height);return c.toDataURL("image/webp",.8)}
+$("#panel").addEventListener("change",async e=>{const x=e.target,d=x.dataset;
+ if(d.gh){const v=x.value.trim();if(d.gh=="token"){if(v){guardar("token",v);x.value="";x.placeholder="Token guardado"}}else guardar(d.gh,v);return}
+ if(x.id=="imp"){try{mezclar(JSON.parse(await x.files[0].text()));update();panel()}catch(err){alert("Ese archivo no es una copia válida.")}return}
+ if(d.img!==undefined){if(!x.files[0])return;try{const u=await shrink(x.files[0]);if(d.img=="bgImg"){D.bgImg=u;D.bg="imagen"}else if(d.img=="logoImg"){D.logoImg=u;D.logo="propio"}else if(d.img.startsWith("yo"))D.yo[d.img.slice(2)]=u;else if(d.img.startsWith("logo"))D.redes[d.img.slice(4)].logo=u;else if(d.img.startsWith("img"))D.redes[d.img.slice(3)].img=u;else D.av[d.img].img=u}catch(err){return alert("No pude leer esa imagen.")}}
+ else if(d.t)D.t[d.t]=x.value;else if(d.d)D[d.d]=x.value;else if(d.s)D.redes[d.s][d.p]=x.value;else if(d.a)D.av[d.a][d.p]=x.value;
+ update()});
+document.addEventListener("click",e=>{const x=e.target;
+ if(x.id=="gear")$("#panel").classList.toggle("on");
+ if(x.dataset.f!==undefined){filtro=x.dataset.f;render();if(x.tagName=="A"){e.preventDefault();$("#avatares").scrollIntoView()}}
+ if(x.matches(".card img")){$("#box img").src=x.src;$("#box").style.display="grid"}
+ if(x.closest("#box"))$("#box").style.display="none";
+ if(x.id=="json")bajar("mi-portafolio.json",JSON.stringify(D),"application/json");
+ if(x.id=="exp"){const j=JSON.stringify(D).replace(/</g,"\\u003c");bajar("index.html",ORIGINAL.replace(/(<script type="application\/json" id="saved">)[\s\S]*?(<\/script>)/,(m,a,b)=>a+j+b),"text/html")}
+ if(x.id=="pub")publicar(x);
+ if(x.id=="forget"){guardar("token","");panel()}
+ if(x.id=="add"){D.av.push({n:"Nuevo avatar",c:"todos",img:ph(D.av.length+1)});update();panel()}
+ if(x.dataset.del){D.av.splice(x.dataset.del,1);update();panel()}
+ if(x.id=="reset"&&confirm("¿Borrar tus cambios?")){try{localStorage.removeItem("portafolio")}catch(err){}location.reload()}});
+document.addEventListener("keydown",e=>{if(e.key=="Escape"){$("#box").style.display="none";$("#panel").classList.remove("on")}if(e.key=="Enter"&&e.target.matches(".card img"))e.target.click()});
+
+function bajar(nombre,texto,tipo){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([texto],{type:tipo}));a.download=nombre;a.click()}
+
+/* ===== 5. ANIMACIONES ===== */
+let fi=0,ci=0;setInterval(()=>{const h=$("#type");if(!h)return;const f=D.t.frases.split("|");const s=f[fi%f.length];h.textContent=s.slice(0,++ci)||" ";if(ci>s.length+20){ci=0;fi++}},80);
+const cv=$("#sky"),g=cv.getContext("2d");let S=[],W=0,H=0,mx=-999,my=-999,antes=0;
+const azar=n=>Math.random()*n;
+function size(){W=cv.width=innerWidth||1200;H=cv.height=innerHeight||800;
+ S=Array.from({length:Math.max(80,Math.min(220,W*H/6000|0))},()=>{const z=.3+azar(.7);return{x:azar(W),y:azar(H),z,dx:azar(16)-8}})}
+addEventListener("resize",size);size();
+addEventListener("pointermove",e=>{mx=e.clientX;my=e.clientY;$("#cur").style.transform=`translate(${mx}px,${my}px)`});
+addEventListener("scroll",()=>$("#neb").style.transform=`translateY(${-scrollY/document.body.scrollHeight*8}%)`,{passive:true});
+function linea(p,q,max){const d=Math.hypot(p.x-q.x,p.y-q.y);if(d<max){g.globalAlpha=(1-d/max)*.8;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(q.x,q.y);g.stroke()}}
+function draw(t){const dt=Math.min(.05,(t-antes)/1000||.016);antes=t;g.clearRect(0,0,W,H);
+ const lluvia=D.bg=="lluvia",orbita=D.bg=="orbita";
+ S.forEach((p,i)=>{
+  const v=p.z*p.z*(lluvia?420:110); /* cerca = más rápida */
+  if(orbita){const x=p.x-W/2,y=p.y-H/2;p.x-=y*dt*.08;p.y+=x*dt*.08}else{p.x+=p.dx*dt;p.y+=v*dt}
+  p.x=(p.x+W)%W;p.y=(p.y+H)%H;
+  g.strokeStyle=D.r;g.lineWidth=1;
+  if(i%2==0){for(let j=i+2;j<S.length;j+=2)linea(p,S[j],120);linea(p,{x:mx,y:my},150)}
+  g.globalAlpha=.65+.35*Math.sin(t/400+i);
+  if(!orbita){g.strokeStyle="#fff";g.lineWidth=p.z*1.6;g.beginPath();g.moveTo(p.x,p.y);g.lineTo(p.x,p.y-v*(lluvia?.08:.12));g.stroke()}
+  g.fillStyle="#fff";g.beginPath();g.arc(p.x,p.y,p.z*2.4,0,7);g.fill();
+ });
+ requestAnimationFrame(draw)}
+requestAnimationFrame(draw);
+
+/* Carrusel: rueda del ratón y arrastre */
+let car=null,x0=0,s0=0,movido=false;
+document.addEventListener("wheel",e=>{const c=e.target.closest(".car");if(!c)return;
+ const d=Math.abs(e.deltaX)>Math.abs(e.deltaY)?e.deltaX:e.deltaY,antesX=c.scrollLeft;c.scrollLeft+=d*(e.deltaMode?30:1);
+ if(c.scrollLeft!=antesX)e.preventDefault()},{passive:false});
+document.addEventListener("pointerdown",e=>{movido=false;if(e.pointerType!="mouse"||e.button)return;car=e.target.closest(".car");if(car){x0=e.clientX;s0=car.scrollLeft}});
+document.addEventListener("pointermove",e=>{if(!car)return;const d=e.clientX-x0;if(Math.abs(d)>5){movido=true;car.classList.add("drag")}car.scrollLeft=s0-d});
+["pointerup","pointercancel"].forEach(n=>document.addEventListener(n,()=>{car&&car.classList.remove("drag");car=null}));
+document.addEventListener("click",e=>{if(movido&&e.target.closest(".car"))e.preventDefault();movido=false},true);
+
+/* ===== 6. ACCESO Y GUARDADO GLOBAL ===== */
+/* Aviso: este inicio de sesión solo oculta el menú. Quien sabe programar puede saltarlo.
+   Lo que protege la página pública es el token de GitHub, que NUNCA va en este archivo. */
+function leer(k){try{return localStorage.getItem("gh_"+k)||""}catch(e){return""}}
+function guardar(k,v){try{v?localStorage.setItem("gh_"+k,v):localStorage.removeItem("gh_"+k)}catch(e){alert("El navegador no permite guardar datos.")}}
+function gh(){const pages=location.hostname.endsWith(".github.io"),u=pages?location.hostname.split(".")[0]:"";
+ return{user:leer("user")||u,repo:leer("repo")||(pages?location.pathname.split("/").filter(x=>x&&!x.includes("."))[0]||u+".github.io":""),branch:leer("branch")||"main",path:leer("path")||"config.json"}}
+async function publicar(boton){
+ const c=gh(),token=leer("token"),decir=m=>$("#estado").textContent=m;
+ if(!token||!c.user||!c.repo)return decir("Completa primero «Conexión con GitHub».");
+ boton.disabled=true;decir("Guardando...");
+ try{
+  const api=`https://api.github.com/repos/${encodeURIComponent(c.user)}/${encodeURIComponent(c.repo)}/contents/${c.path.split("/").map(encodeURIComponent).join("/")}`;
+  const headers={Authorization:"Bearer "+token,Accept:"application/vnd.github+json"};
+  const antes=await fetch(api+"?ref="+encodeURIComponent(c.branch),{headers,cache:"no-store"});
+  if(!antes.ok&&antes.status!=404)throw antes.status;
+  const sha=antes.ok?(await antes.json()).sha:undefined;
+  const content=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result.split(",")[1]);f.readAsDataURL(new Blob([JSON.stringify(D)]))});
+  const res=await fetch(api,{method:"PUT",headers,body:JSON.stringify({message:"Actualizar portafolio",content,sha,branch:c.branch})});
+  if(!res.ok)throw res.status;
+  try{localStorage.removeItem("portafolio")}catch(e){}
+  decir("✅ Guardado. Las visitas lo verán cuando GitHub Pages actualice (puede tardar unos minutos).");
+ }catch(e){decir("❌ No se pudo guardar. "+({401:"El token no es válido o caducó.",403:"El token no tiene permiso de escritura.",404:"No encuentro el repositorio o la rama.",409:"El archivo cambió; inténtalo otra vez.",422:"Revisa la rama y el nombre del archivo."}[e]||"Revisa tu conexión y los datos."))}
+ boton.disabled=false}
+
+const HASH="edfdd2d8e5d6d749b2afcc7784b81b14f050b9e9cded1fa02af85feb64fa28b6";
+let dentro=false;try{dentro=localStorage.getItem("sesion")=="1"}catch(e){}
+function admin(){ /* solo con sesión: borrador local y menú */
+ try{mezclar(JSON.parse(localStorage.getItem("portafolio")))}catch(e){}
+ render();panel();$("#gear").hidden=false;$("#lock").textContent="🔓 Cerrar sesión"}
+const modal=ver=>{$("#login").classList.toggle("on",ver);$("#err").textContent="";if(ver)setTimeout(()=>$("#usr").focus(),100);else $("#login form").reset()};
+$("#lock").onclick=()=>{if(!dentro)return modal(true);try{localStorage.removeItem("sesion")}catch(e){}location.reload()};
+$("#cancel").onclick=()=>modal(false);
+addEventListener("keydown",e=>e.key=="Escape"&&modal(false));
+$("#login form").onsubmit=async e=>{e.preventDefault();
+ const d=await crypto.subtle.digest("SHA-256",new TextEncoder().encode($("#usr").value.trim()+":"+$("#pwd").value));
+ if([...new Uint8Array(d)].map(b=>b.toString(16).padStart(2,"0")).join("")!=HASH)return $("#err").textContent="Usuario o contraseña incorrectos.";
+ dentro=true;try{localStorage.setItem("sesion","1")}catch(x){}modal(false);admin()};
+
+/* Carga la configuración pública; si no existe, usa los valores del código */
+(async()=>{
+ try{const c=new AbortController();setTimeout(()=>c.abort(),8000);
+  const res=await fetch("config.json?t="+Date.now(),{cache:"no-store",signal:c.signal});
+  if(res.ok)mezclar(await res.json())}catch(e){}
+ if(SAVED){$("#gear").remove();$("#lock").remove();$("#panel").hidden=true;render()}
+ else if(dentro)admin();else render();
+})();
+</script>
+</body>
+</html>
